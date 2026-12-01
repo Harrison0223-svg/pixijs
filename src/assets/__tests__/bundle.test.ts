@@ -37,6 +37,25 @@ describe('Assets bundles', () =>
         expect(assets.spritesheet).toBeInstanceOf(Spritesheet);
     });
 
+    it.each(['webp', 'png'])('should load a spritesheet image from a bundle alias (%s)', async (format) =>
+    {
+        await Assets.init({ basePath, texturePreference: { format } });
+        Assets.addBundle('atlas', [
+            { alias: 'ui.spritesheet.json', src: 'spritesheet/ui.spritesheet-fCG6qA.json' },
+            { alias: 'ui.spritesheet.png', src: ['textures/bunny.1.webp', 'textures/bunny.2.png'] },
+        ]);
+
+        const assets = await Assets.loadBundle('atlas');
+        const sheet = assets['ui.spritesheet.json'] as Spritesheet;
+        const image = assets['ui.spritesheet.png'] as Texture;
+
+        expect(sheet.textureSource).toBe(image.source);
+        expect(image.source._sourceOrigin).toBe(
+            basePath + (format === 'webp' ? 'textures/bunny.1.webp' : 'textures/bunny.2.png'),
+        );
+        expect(sheet.textures.icon).toBeInstanceOf(Texture);
+    });
+
     it('should give a correct progress update', async () =>
     {
         await Assets.init({

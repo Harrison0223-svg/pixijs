@@ -1,0 +1,8 @@
+{
+    "frames": {
+        "icon": {
+            "frame": { "x": 0, "y": 0, "w": 2, "h": 2 }
+        }
+    },
+    "meta": { "image": "ui.spritesheet.png", "scale": "1" }
+}
